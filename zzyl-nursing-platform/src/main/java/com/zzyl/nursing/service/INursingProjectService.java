@@ -1,20 +1,20 @@
 package com.zzyl.nursing.service;
 
-import com.zzyl.nursing.domain.NursingProject;
-
+import com.baomidou.mybatisplus.extension.service.IService;
 import java.util.List;
+import com.zzyl.nursing.domain.NursingProject;
 
 /**
  * 护理项目Service接口
- * 
+ *
  * @author zyc
- * @date 2026-07-15
+ * @date 2026-07-16
  */
-public interface INursingProjectService 
+public interface INursingProjectService extends IService<NursingProject>
 {
     /**
      * 查询护理项目
-     * 
+     *
      * @param id 护理项目主键
      * @return 护理项目
      */
@@ -22,7 +22,7 @@ public interface INursingProjectService
 
     /**
      * 查询护理项目列表
-     * 
+     *
      * @param nursingProject 护理项目
      * @return 护理项目集合
      */
@@ -30,7 +30,7 @@ public interface INursingProjectService
 
     /**
      * 新增护理项目
-     * 
+     *
      * @param nursingProject 护理项目
      * @return 结果
      */
@@ -38,7 +38,7 @@ public interface INursingProjectService
 
     /**
      * 修改护理项目
-     * 
+     *
      * @param nursingProject 护理项目
      * @return 结果
      */
@@ -46,7 +46,7 @@ public interface INursingProjectService
 
     /**
      * 批量删除护理项目
-     * 
+     *
      * @param ids 需要删除的护理项目主键集合
      * @return 结果
      */
@@ -54,7 +54,7 @@ public interface INursingProjectService
 
     /**
      * 删除护理项目信息
-     * 
+     *
      * @param id 护理项目主键
      * @return 结果
      */
