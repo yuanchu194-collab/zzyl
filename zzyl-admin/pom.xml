@@ -60,6 +60,12 @@
             <artifactId>zzyl-nursing-platform</artifactId>
         </dependency>
 
+<!--        OSS模块-->
+        <dependency>
+            <groupId>com.zzyl</groupId>
+            <artifactId>zzyl-oss</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
