@@ -47,6 +47,10 @@ user:
 
 # Spring配置
 spring:
+  mvc:
+    # Knife4j 3.0.3 基于 Springfox，Spring Boot 2.6+ 需使用 Ant 路径匹配
+    pathmatch:
+      matching-strategy: ant_path_matcher
   # 资源信息
   messages:
     # 国际化资源文件路径
@@ -116,19 +120,11 @@ pagehelper:
   supportMethodsArguments: true
   params: count=countSql
 
-# Springdoc配置
-springdoc:
-  api-docs:
-    path: /v3/api-docs
-  swagger-ui:
-    enabled: true
-    path: /swagger-ui.html
-    tags-sorter: alpha
-  group-configs:
-    - group: 'default'
-      display-name: '测试模块'
-      paths-to-match: '/**'
-      packages-to-scan: com.zzyl.web.controller.tool
+# Knife4j配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
 
 # 防盗链配置
 referer:

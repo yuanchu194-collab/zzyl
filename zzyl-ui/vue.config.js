@@ -42,8 +42,8 @@ module.exports = {
           ['^' + process.env.VUE_APP_BASE_API]: ''
         }
       },
-      // springdoc proxy
-      '^/v3/api-docs/(.*)': {
+      // knife4j api docs proxy
+      '^/v3/api-docs': {
         target: baseUrl,
         changeOrigin: true
       }

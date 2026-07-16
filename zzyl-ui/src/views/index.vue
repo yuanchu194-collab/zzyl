@@ -121,7 +121,7 @@
                 <li>添加菜单路由地址和名称的校验规则</li>
                 <li>字典类型列表新增抽屉效果详细信息</li>
                 <li>升级axios到最新版本0.30.3</li>
-                <li>使用SpringDoc代替Swagger</li>
+                <li>使用Knife4j增强Swagger文档</li>
                 <li>升级spring-boot到最新版本4.0.3</li>
                 <li>升级yauaa到最新版本8.1.0</li>
                 <li>升级oshi到最新版本6.10.0</li>

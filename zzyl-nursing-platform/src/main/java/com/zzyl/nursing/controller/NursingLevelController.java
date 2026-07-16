@@ -20,6 +20,9 @@ import com.zzyl.nursing.domain.NursingLevel;
 import com.zzyl.nursing.service.INursingLevelService;
 import com.zzyl.common.utils.poi.ExcelUtil;
 import com.zzyl.common.core.page.TableDataInfo;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiParam;
+import io.swagger.annotations.ApiOperation;
 
 /**
  * 护理等级Controller
@@ -27,8 +30,10 @@ import com.zzyl.common.core.page.TableDataInfo;
  * @author zyc
  * @date 2026-07-15
  */
+
 @RestController
 @RequestMapping("/nursing/level")
+@Api(tags = "护理等级管理")
 public class NursingLevelController extends BaseController
 {
     @Autowired
@@ -38,8 +43,9 @@ public class NursingLevelController extends BaseController
      * 查询护理等级列表
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:list')")
+    @ApiOperation("查询护理等级列表")
     @GetMapping("/list")
-    public TableDataInfo list(NursingLevel nursingLevel)
+    public TableDataInfo list(@ApiParam("护理等级查询条件") NursingLevel nursingLevel)
     {
         startPage();
         List<NursingLevel> list = nursingLevelService.selectNursingLevelList(nursingLevel);
@@ -51,8 +57,9 @@ public class NursingLevelController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:export')")
     @Log(title = "护理等级", businessType = BusinessType.EXPORT)
+    @ApiOperation("导出护理等级列表")
     @PostMapping("/export")
-    public void export(HttpServletResponse response, NursingLevel nursingLevel)
+    public void export(HttpServletResponse response, @ApiParam("护理等级查询条件") NursingLevel nursingLevel)
     {
         List<NursingLevel> list = nursingLevelService.selectNursingLevelList(nursingLevel);
         ExcelUtil<NursingLevel> util = new ExcelUtil<NursingLevel>(NursingLevel.class);
@@ -63,8 +70,9 @@ public class NursingLevelController extends BaseController
      * 获取护理等级详细信息
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:query')")
+    @ApiOperation("获取护理等级详细信息")
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Long id)
+    public AjaxResult getInfo(@ApiParam("护理等级ID") @PathVariable("id") Long id)
     {
         return success(nursingLevelService.selectNursingLevelById(id));
     }
@@ -74,8 +82,9 @@ public class NursingLevelController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:add')")
     @Log(title = "护理等级", businessType = BusinessType.INSERT)
+    @ApiOperation("新增护理等级")
     @PostMapping
-    public AjaxResult add(@RequestBody NursingLevel nursingLevel)
+    public AjaxResult add(@ApiParam("护理等级信息") @RequestBody NursingLevel nursingLevel)
     {
         return toAjax(nursingLevelService.insertNursingLevel(nursingLevel));
     }
@@ -85,8 +94,9 @@ public class NursingLevelController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:edit')")
     @Log(title = "护理等级", businessType = BusinessType.UPDATE)
+    @ApiOperation("修改护理等级")
     @PutMapping
-    public AjaxResult edit(@RequestBody NursingLevel nursingLevel)
+    public AjaxResult edit(@ApiParam("护理等级信息") @RequestBody NursingLevel nursingLevel)
     {
         return toAjax(nursingLevelService.updateNursingLevel(nursingLevel));
     }
@@ -96,8 +106,9 @@ public class NursingLevelController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:remove')")
     @Log(title = "护理等级", businessType = BusinessType.DELETE)
+	@ApiOperation("删除护理等级")
 	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Long[] ids)
+    public AjaxResult remove(@ApiParam("要删除的护理等级ID，多个用逗号分隔") @PathVariable Long[] ids)
     {
         return toAjax(nursingLevelService.deleteNursingLevelByIds(ids));
     }
