@@ -21,6 +21,7 @@ import com.zzyl.common.core.controller.BaseController;
 import com.zzyl.common.core.domain.AjaxResult;
 import com.zzyl.common.enums.BusinessType;
 import com.zzyl.nursing.domain.NursingPlan;
+import com.zzyl.nursing.dto.NursingPlanDto;
 import com.zzyl.nursing.service.INursingPlanService;
 import com.zzyl.common.utils.poi.ExcelUtil;
 import com.zzyl.common.core.page.TableDataInfo;
@@ -53,6 +54,17 @@ public class NursingPlanController extends BaseController
     }
 
     /**
+     * 查询所有护理计划，供护理等级等业务模块选择使用。
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:plan:list')")
+    @GetMapping("/all")
+    @ApiOperation("查询所有护理计划")
+    public AjaxResult all()
+    {
+        return AjaxResult.success(nursingPlanService.selectNursingPlanList(new NursingPlan()));
+    }
+
+    /**
      * 导出护理计划列表
      */
     @PreAuthorize("@ss.hasPermi('nursing:plan:export')")
@@ -72,10 +84,10 @@ public class NursingPlanController extends BaseController
     @PreAuthorize("@ss.hasPermi('nursing:plan:query')")
     @GetMapping(value = "/{id}")
     @ApiOperation("获取护理计划详细信息")
-    public R<NursingPlan> getInfo(@ApiParam(value = "护理计划ID", required = true)
+    public R<NursingPlanDto> getInfo(@ApiParam(value = "护理计划ID", required = true)
                                    @PathVariable("id") Long id)
     {
-                return R.ok(nursingPlanService.selectNursingPlanById(id));
+        return R.ok(nursingPlanService.selectNursingPlanDetailById(id));
     }
 
     /**
@@ -85,7 +97,7 @@ public class NursingPlanController extends BaseController
     @Log(title = "护理计划", businessType = BusinessType.INSERT)
     @PostMapping
     @ApiOperation("新增护理计划")
-    public AjaxResult add(@ApiParam(value = "护理计划实体", required = true) @RequestBody NursingPlan nursingPlan)
+    public AjaxResult add(@ApiParam(value = "护理计划实体", required = true) @RequestBody NursingPlanDto nursingPlan)
     {
         return toAjax(nursingPlanService.insertNursingPlan(nursingPlan));
     }
@@ -97,7 +109,7 @@ public class NursingPlanController extends BaseController
     @Log(title = "护理计划", businessType = BusinessType.UPDATE)
     @PutMapping
     @ApiOperation("修改护理计划")
-    public AjaxResult edit(@ApiParam(value = "护理计划实体", required = true)  @RequestBody NursingPlan nursingPlan)
+    public AjaxResult edit(@ApiParam(value = "护理计划实体", required = true)  @RequestBody NursingPlanDto nursingPlan)
     {
         return toAjax(nursingPlanService.updateNursingPlan(nursingPlan));
     }

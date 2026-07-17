@@ -1,7 +1,7 @@
 package com.zzyl.nursing.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import java.util.List;
-        import com.zzyl.common.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.zzyl.nursing.mapper.NursingProjectMapper;
@@ -9,6 +9,8 @@ import com.zzyl.nursing.domain.NursingProject;
 import com.zzyl.nursing.service.INursingProjectService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import java.util.Arrays;
+import java.util.stream.Collectors;
+import com.zzyl.nursing.vo.NursingProjectVo;
 
 /**
  * 护理项目Service业务层处理
@@ -92,5 +94,21 @@ public class NursingProjectServiceImpl extends ServiceImpl<NursingProjectMapper,
     public int deleteNursingProjectById(Long id)
     {
                 return removeById(id) ? 1 : 0;
+    }
+
+    @Override
+    public List<NursingProjectVo> selectAllNursingProjects()
+    {
+        return list(new LambdaQueryWrapper<NursingProject>()
+                .eq(NursingProject::getStatus, 0)
+                .orderByAsc(NursingProject::getOrderNo))
+                .stream()
+                .map(project -> {
+                    NursingProjectVo item = new NursingProjectVo();
+                    item.setLabel(project.getName());
+                    item.setValue(String.valueOf(project.getId()));
+                    return item;
+                })
+                .collect(Collectors.toList());
     }
 }

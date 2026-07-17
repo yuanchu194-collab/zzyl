@@ -3,6 +3,7 @@ package com.zzyl.nursing.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingProject;
+import com.zzyl.nursing.vo.NursingProjectVo;
 
 /**
  * 护理项目Service接口
@@ -59,4 +60,7 @@ public interface INursingProjectService extends IService<NursingProject>
      * @return 结果
      */
     public int deleteNursingProjectById(Long id);
+
+    /** 查询可用于护理计划的护理项目 */
+    List<NursingProjectVo> selectAllNursingProjects();
 }

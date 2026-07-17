@@ -3,6 +3,7 @@ package com.zzyl.nursing.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import java.util.List;
 import com.zzyl.nursing.domain.NursingPlan;
+import com.zzyl.nursing.dto.NursingPlanDto;
 
 /**
  * 护理计划Service接口
@@ -20,6 +21,9 @@ public interface INursingPlanService extends IService<NursingPlan>
      */
     public NursingPlan selectNursingPlanById(Long id);
 
+    /** 查询护理计划及其关联项目 */
+    NursingPlanDto selectNursingPlanDetailById(Long id);
+
     /**
      * 查询护理计划列表
      *
@@ -34,7 +38,7 @@ public interface INursingPlanService extends IService<NursingPlan>
      * @param nursingPlan 护理计划
      * @return 结果
      */
-    public int insertNursingPlan(NursingPlan nursingPlan);
+    public int insertNursingPlan(NursingPlanDto nursingPlan);
 
     /**
      * 修改护理计划
@@ -42,7 +46,7 @@ public interface INursingPlanService extends IService<NursingPlan>
      * @param nursingPlan 护理计划
      * @return 结果
      */
-    public int updateNursingPlan(NursingPlan nursingPlan);
+    public int updateNursingPlan(NursingPlanDto nursingPlan);
 
     /**
      * 批量删除护理计划

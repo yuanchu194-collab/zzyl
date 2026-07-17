@@ -36,9 +36,9 @@ import com.zzyl.common.core.domain.BaseEntity;
         @ApiModelProperty("名称")
         private String planName;
 
-                /** 状态 0禁用 1启用 */
-                @Excel(name = "状态 0禁用 1启用")
-        @ApiModelProperty("状态 0禁用 1启用")
+                /** 状态 0启用 1禁用 */
+                @Excel(name = "状态 0启用 1禁用")
+        @ApiModelProperty("状态 0启用 1禁用")
         private Integer status;
 
                                                                                                                                                                                                                     }

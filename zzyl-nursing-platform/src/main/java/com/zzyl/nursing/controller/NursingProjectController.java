@@ -22,6 +22,7 @@ import com.zzyl.common.core.domain.AjaxResult;
 import com.zzyl.common.enums.BusinessType;
 import com.zzyl.nursing.domain.NursingProject;
 import com.zzyl.nursing.service.INursingProjectService;
+import com.zzyl.nursing.vo.NursingProjectVo;
 import com.zzyl.common.utils.poi.ExcelUtil;
 import com.zzyl.common.core.page.TableDataInfo;
 
@@ -50,6 +51,18 @@ public class NursingProjectController extends BaseController
         startPage();
         List<NursingProject> list = nursingProjectService.selectNursingProjectList(nursingProject);
         return getDataTable(list);
+    }
+
+    /**
+     * 查询可选护理项目，供护理计划配置使用。
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:project:list')")
+    @GetMapping("/all")
+    @ApiOperation("查询所有可用护理项目")
+    public AjaxResult all()
+    {
+        List<NursingProjectVo> list = nursingProjectService.selectAllNursingProjects();
+        return AjaxResult.success(list);
     }
 
     /**
