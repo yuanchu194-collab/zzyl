@@ -61,7 +61,9 @@ public class NursingPlanController extends BaseController
     @ApiOperation("查询所有护理计划")
     public AjaxResult all()
     {
-        return AjaxResult.success(nursingPlanService.selectNursingPlanList(new NursingPlan()));
+        NursingPlan query = new NursingPlan();
+        query.setStatus(0);
+        return AjaxResult.success(nursingPlanService.selectNursingPlanList(query));
     }
 
     /**

@@ -1,6 +1,7 @@
 package com.zzyl.nursing.domain;
 
 import java.math.BigDecimal;
+import com.baomidou.mybatisplus.annotation.TableField;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
@@ -51,5 +52,10 @@ import com.zzyl.common.core.domain.BaseEntity;
                 @Excel(name = "等级说明")
         @ApiModelProperty("等级说明")
         private String description;
+
+                /** 护理计划名称（列表展示字段，不落库） */
+        @TableField(exist = false)
+        @ApiModelProperty("护理计划名称")
+        private String planName;
 
                                                                                                                                                                                                                     }

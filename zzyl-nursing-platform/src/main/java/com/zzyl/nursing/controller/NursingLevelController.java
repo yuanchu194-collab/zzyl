@@ -53,6 +53,17 @@ public class NursingLevelController extends BaseController
     }
 
     /**
+     * 查询启用的护理等级，供其他业务模块选择使用。
+     */
+    @PreAuthorize("@ss.hasPermi('nursing:level:list')")
+    @GetMapping("/listAll")
+    @ApiOperation("查询启用的护理等级")
+    public AjaxResult listAll()
+    {
+        return AjaxResult.success(nursingLevelService.selectEnabledNursingLevels());
+    }
+
+    /**
      * 导出护理等级列表
      */
     @PreAuthorize("@ss.hasPermi('nursing:level:export')")

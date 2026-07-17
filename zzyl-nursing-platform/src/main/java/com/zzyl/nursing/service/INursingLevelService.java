@@ -28,6 +28,9 @@ public interface INursingLevelService extends IService<NursingLevel>
      */
     public List<NursingLevel> selectNursingLevelList(NursingLevel nursingLevel);
 
+    /** 查询启用的护理等级 */
+    public List<NursingLevel> selectEnabledNursingLevels();
+
     /**
      * 新增护理等级
      *
